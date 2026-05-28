@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseUrl = 'http://localhost:3001/api/posts'
+const baseUrl = '/api/posts'
 
 const getAllPosts = async () => {
   const response = await axios.get(baseUrl)
@@ -17,8 +17,14 @@ const createPost = async (newPost) => {
   return response.data
 }
 
+const deletePost = async (id) => {
+  const response = await axios.delete(`${baseUrl}/${id}`)
+  return response.data
+}
+
 export default {
   getAllPosts,
   getPostById,
   createPost,
+  deletePost,
 }
