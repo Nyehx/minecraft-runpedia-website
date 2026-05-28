@@ -1,0 +1,15 @@
+POST http://localhost:3001/api/posts
+Content-Type: application/json
+
+{
+  "title": "Safe Bastion Route",
+  "version": "1.16.1",
+  "difficulty": "intermediate",
+  "tags": [
+    "bastion",
+    "nether",
+    "routing"
+  ],
+  "description": "A consistent bastion routing strategy for beginner and intermediate runners. Includes safe loot pathing and piglin management tips.",
+  "imageUrl": "https://images.unsplash.com/photo-1627856013091-fed6e4e30025"
+}
