@@ -1,6 +1,11 @@
+import { Link } from 'react-router-dom'
+
 function PostCard({ post }) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:border-slate-700">
+    <Link
+      to={`/posts/${post.id}`}
+      className="block overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:border-slate-700"
+    >
       {post.imageUrl && (
         <img
           src={post.imageUrl}
@@ -37,7 +42,7 @@ function PostCard({ post }) {
           <span>{post.createdAt ? new Date(post.createdAt).toLocaleDateString() : ''}</span>
         </div>
       </div>
-    </article>
+    </Link>
   )
 }
 

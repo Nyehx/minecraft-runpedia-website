@@ -42,6 +42,11 @@ const postSchema = new mongoose.Schema(
         imageUrl: {
             type: String,
             default: '',
+        },
+        
+        content: {
+            type: String,
+            required: true,
         }
     },
     {

@@ -55,7 +55,7 @@ app.post('/api/posts', (request, response, next) => {
 
     console.log(body)
 
-    if ( !body.title || !body.version || !body.difficulty || body.tags.length === 0 || !body.description) {
+    if ( !body.title || !body.version || !body.difficulty || body.tags.length === 0 || !body.description || !body.content) {
         return response.status(400).json({
             error: 'Some post fields missing'
         })
@@ -68,6 +68,7 @@ app.post('/api/posts', (request, response, next) => {
         tags: body.tags,
         description: body.description,
         imageUrl: body.imageUrl,
+        content: body.content,
     })
 
     post.save()
@@ -78,7 +79,7 @@ app.post('/api/posts', (request, response, next) => {
 })
 
 app.put('/api/posts/:id', (request, response, next) => {
-    const {title, version, difficulty, tags, description, imageUrl } = request.body
+    const {title, version, difficulty, tags, description, imageUrl, content } = request.body
 
     Post.findById(request.params.id)
         .then(post => {
@@ -92,6 +93,7 @@ app.put('/api/posts/:id', (request, response, next) => {
             post.tags = tags
             post.description = description
             post.imageUrl = imageUrl
+            post.content = content
 
             return post.save().then((updatedPost) => {
                 response.json(updatedPost)
