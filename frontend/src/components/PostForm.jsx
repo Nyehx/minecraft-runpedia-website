@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 function PostForm({ onSubmit }) {
   const [title, setTitle] = useState('')
-  const [version, setVersion] = useState('1.16')
+  const [version, setVersion] = useState('1.16.1')
   const [difficulty, setDifficulty] = useState('beginner')
   const [tags, setTags] = useState('')
   const [description, setDescription] = useState('')
@@ -28,7 +28,7 @@ function PostForm({ onSubmit }) {
     onSubmit(newPost)
 
     setTitle('')
-    setVersion('1.16')
+    setVersion('1.16.1')
     setDifficulty('beginner')
     setTags('')
     setDescription('')
